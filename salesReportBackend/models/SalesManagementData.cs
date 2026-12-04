@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 
 namespace salesReportBackend.models
 {
@@ -7,7 +8,8 @@ namespace salesReportBackend.models
     {
         public Guid Id { get; set; } = Guid.NewGuid();
 
-       
+
+        [JsonNumberHandling(JsonNumberHandling.AllowReadingFromString)]
         public int UserId { get; set; }
 
         public DateTime DocumentDate { get; set; } = DateTime.UtcNow;
@@ -26,8 +28,9 @@ namespace salesReportBackend.models
     public class SalesManagementRow
     {
         public Guid Id { get; set; } = Guid.NewGuid();
-        
+
         public Guid SalesManagementDataId { get; set; }
+        [JsonIgnore]
         public SalesManagementData? Document { get; set; }
 
         public int LineNo { get; set; }

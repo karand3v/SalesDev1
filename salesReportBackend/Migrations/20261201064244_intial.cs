@@ -16,7 +16,7 @@ namespace salesReportBackend.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    UserId = table.Column<int>(type: "integer", nullable: false),
+                    UserId = table.Column<Guid>(type: "uuid", nullable: false),
                     DocumentDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     VoucherNo = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
                     Narration = table.Column<string>(type: "text", nullable: true),

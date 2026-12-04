@@ -22,6 +22,22 @@ namespace salesReportBackend.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("salesReportBackend.models.ProductDataModels", b =>
+                {
+                    b.Property<int>("ProductID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ProductID"));
+
+                    b.Property<string>("ProductName")
+                        .HasColumnType("text");
+
+                    b.HasKey("ProductID");
+
+                    b.ToTable("ProductDataModels");
+                });
+
             modelBuilder.Entity("salesReportBackend.models.SalesManagementData", b =>
                 {
                     b.Property<Guid>("Id")
@@ -89,6 +105,28 @@ namespace salesReportBackend.Migrations
                         .IsUnique();
 
                     b.ToTable("SalesManagementRows");
+                });
+
+            modelBuilder.Entity("salesReportBackend.models.UserLoginCredentialData", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("UserEmail")
+                        .HasColumnType("text");
+
+                    b.Property<string>("UserHashedPassword")
+                        .HasColumnType("text");
+
+                    b.Property<string>("UserName")
+                        .HasColumnType("text");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("UserLoginCredentials");
                 });
 
             modelBuilder.Entity("salesReportBackend.models.SalesManagementRow", b =>
