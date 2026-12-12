@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using salesReportBackend.models;
 using salesReportBackend.services;
 using salesReportBackend.DTOs;
+using Microsoft.EntityFrameworkCore;
 namespace salesReportBackend.Controllers
 {
     [Route("api/[controller]")]
@@ -17,7 +18,7 @@ namespace salesReportBackend.Controllers
             return Ok(data);
         }
 
-        [HttpGet]
+        [HttpGet("products")]
 
         public async Task<IActionResult> GetProducts()
         {
@@ -25,10 +26,15 @@ namespace salesReportBackend.Controllers
             return Ok(products);
         }
 
-        [HttpPost("{newProduct}")]
-
-        public async Task<IActionResult> AddNewProduct(string newProduct)
+        [HttpPost("product")]
+            
+        public async Task<IActionResult> AddNewProduct([FromBody] ProductDataModels newProduct)
         {
+            if (newProduct == null || string.IsNullOrWhiteSpace(newProduct.ProductName))
+            {
+                return BadRequest(new { message = "Product name is required." });
+            }
+
             var products = await service.AddNewProductAsync(newProduct);
             return Ok("Product Created");
         }
@@ -43,37 +49,61 @@ namespace salesReportBackend.Controllers
         }
 
         [HttpPost]
-        [Route("/login")]
-        public async Task<ActionResult> LoginUser([FromBody] LoginRequestDTO loginRequest)
+        [Route("login")]
+        public async Task<ActionResult<UserLoginCredentialData>> LoginUser([FromBody] LoginRequestDTO loginRequest)
         {
             var UserName = loginRequest.UserName;
             var userPassword = loginRequest.UserHashedPassword;
 
             var user = await service.UserLoginCredentials(UserName);
             Console.WriteLine(user);
-            if (user == null || user.UserHashedPassword != userPassword) 
+            if (user == null || user.UserHashedPassword != userPassword)
             {
                 return Unauthorized(new { message = "Invalid user or Password" });
             }
-            return Ok(new { message = "Login successfull" });
+            var resSendData = await service.GetProfileByUserName(UserName);
+            //resSendData.Add(new { userInfo = user);
+            //object resData = resSendData.Count > 0 ? resSendData : new { userInfo = user };
+            var combinedList = resSendData.Cast<object>().ToList();
+            combinedList.Add(new { userInfo = user });
+            return Ok(new { message = "Login successfull", data = combinedList });
         }
 
 
-        [HttpPost("/signup")]
+        [HttpPost("signup")]
         public async Task<IActionResult> UserSignUp(SignUpReqDTO SignUpRquest)
         {
-            var username = SignUpRquest.UserName ;
+            var username = SignUpRquest.UserName;
             var password = SignUpRquest.UserHashedPassword;
             var email = SignUpRquest.UserEmail;
 
             var result = await service.AddUserToDb(username, password, email);
 
-            if (result)
+            if (result == "exist")
             {
-                return Ok("User Created"); 
+                // return 409
+                return Conflict("User Already Exist");
+            }
+            else if (result == "created")
+            {   
+                //return CreatedAtAction(nameof(GetSalesManagementDataByUserId), new { user = "newUser " } ,new { messsage = "User Created Successfully" });
+                  return Ok("User Created Successfully");
+                //  return 201
             }
             return BadRequest("User Not Created");
         }
+
+        [HttpPut("update/{id:guid}")]
+        public async Task<IActionResult> UpdateUserData(Guid id, [FromBody] SalesManagementData updatedData)
+        {
+            var updated = await service.updateSalesManagementDataByIdAsync(id, updatedData);
+            if (updated == null)
+            {
+                return NotFound(new { message = "Record not found" });
+            }
+            return Ok(updated);
+        }
+
     }
     //public class UserAuthContoller(IProductManagementServiceInterface service) : ControllerBase
     //{

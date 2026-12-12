@@ -30,8 +30,20 @@ namespace salesReportBackend.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ProductID"));
 
+                    b.Property<string>("ProductCategory")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ProductDescription")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ProductImage")
+                        .HasColumnType("text");
+
                     b.Property<string>("ProductName")
                         .HasColumnType("text");
+
+                    b.Property<int?>("ProductPrice")
+                        .HasColumnType("integer");
 
                     b.HasKey("ProductID");
 

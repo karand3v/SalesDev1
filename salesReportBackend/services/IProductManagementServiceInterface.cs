@@ -6,13 +6,15 @@ namespace salesReportBackend.services
     {   
         Task<SalesManagementData> CreateSalesManagementDataAsync(SalesManagementData data);
         Task<List<SalesManagementDataResponse>> GetSalesManagementDataByUserIdAsync(int userId);
-        Task<SalesManagementData> updateSalesManagementDataByIdAsync(Guid id, SalesManagementData updatedData);
-        Task<bool> DeleteSalesManagementDataByIdAsync(Guid id);
+        Task<SalesManagementData?> updateSalesManagementDataByIdAsync(Guid id, SalesManagementData updatedData);
         Task<UserLoginCredentialData> UserLoginCredentials(string UserName );
 
         Task<List<ProductDataModels>> GetProductsAsync();
-        Task<bool> AddNewProductAsync(string newProduct);
+        Task<bool> AddNewProductAsync(ProductDataModels newProduct);
 
-        Task<bool> AddUserToDb(string UserName, string Password, string Email);
+        Task<List<SalesManagementDataResponse>> GetProfileByUserName(string UserName);
+        Task<string> AddUserToDb(string UserName, string Password, string Email);
+
+        //Task<ProductDataModels> getAllProductsAsync()
     }
 }
