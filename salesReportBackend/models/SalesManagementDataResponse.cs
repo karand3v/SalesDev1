@@ -2,6 +2,7 @@ namespace salesReportBackend.models
 {
     public class SalesManagementDataResponse
     {
+        public Guid Id { get; set; }
         public int UserId { get; set; }
         public DateTime DocumentDate { get; set; }
         public string? VoucherNo { get; set; }

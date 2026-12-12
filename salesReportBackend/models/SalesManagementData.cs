@@ -8,7 +8,6 @@ namespace salesReportBackend.models
     {
         public Guid Id { get; set; } = Guid.NewGuid();
 
-
         [JsonNumberHandling(JsonNumberHandling.AllowReadingFromString)]
         public int UserId { get; set; }
 
@@ -20,7 +19,7 @@ namespace salesReportBackend.models
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         public List<SalesManagementRow> Rows { get; set; } = new();
-
+        
         [NotMapped]
         public decimal GrandTotal => Rows.Sum(row => row.Amount);
     }
